@@ -25,7 +25,7 @@ PROMPT_ORDER = {"code": 0, "prose": 1}
 
 
 KNOWN_HOSTS = tuple(
-    h for h in os.environ.get("SWEEP_HOSTS", "node-a,node-b,spark1,spark2,dual").split(",") if h
+    h for h in os.environ.get("SWEEP_HOSTS", "node-a,node-b,node-1,node-2,dual").split(",") if h
 )
 
 

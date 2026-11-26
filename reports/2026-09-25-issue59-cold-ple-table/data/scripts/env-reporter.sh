@@ -1,6 +1,6 @@
 #!/bin/bash
 # env-reporter.sh — baut .env im frischen Klon zur exakten Reporter-Konfig
-# (Issue #59) um. Aufruf auf spark3:  bash env-reporter.sh ~/test-issue59
+# (Issue #59) um. Aufruf auf einer Box:  bash env-reporter.sh ~/test-issue59
 # Reporter-Werte (Issue-Text + repcfg-Lauf): YARN=1/512k, KV auto (BF16),
 # SEQS=4, BATCHED=8192, MTP3, HOST_RESERVE=26, capture [1,2,3,4]
 # FULL_DECODE_ONLY, en-code-47k Draft-Vokab, V2-Runner, PORT=8888.

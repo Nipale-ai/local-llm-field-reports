@@ -17,18 +17,18 @@
 | 5 | Upstream's own table for two ranks (its docs label it *historical, not measurements of the merged 0.3.5 release*, not predictions for another runtime): 82.4 / 58.9 / 76.2 / 71.1. Ours is in the same range. This is **not** a reproduction claim, only a comparison. | Comparison only |
 | 6 | GLM-5.3-Flash EXL3 (`Mia-AiLab/GLM-5.3-Flash-EXL3-TR3-4bpw`), TP=2, MTP only (the DFlash2 checkpoint is non-commercial): **32.1 / 28.4 / 37.8 / 31.4 tok/s**, about 107 GiB RAM used per Spark (`data/peak-glm-*.txt`). Different checkpoint and no DFlash2, so **do not compare with upstream's GLM numbers**. | **Own setup, no comparison** |
 
-Memory (27B TP=2): startup estimate 56.61 GiB per rank, measured RAM used max 42.1 GiB (spark1) / 45.6 GiB (spark2), sampled every 2 s (`data/peak-qwen-*.txt`, values in MiB).
+Memory (27B TP=2): startup estimate 56.61 GiB per rank, measured RAM used max 42.1 GiB (node 1) / 45.6 GiB (node 2), sampled every 2 s (`data/peak-qwen-*.txt`, values in MiB).
 
 ## Suggested documentation change
 
 The runbook already says to set `NCCL_SOCKET_IFNAME` and `NCCL_IB_HCA` if automatic selection fails. What is missing is an example. The working line from finding 2 could be added to `RUNBOOK.md`.
 
-## Reproduce (spark2 first, spark1 about 10 s later)
+## Reproduce (node 2 first, node 1 about 10 s later)
 
 ```
 NCCL_IB_HCA=rocep1s0f1 NCCL_SOCKET_IFNAME=enp1s0f1np1 NCCL_IB_GID_INDEX=3 NCCL_IB_QPS_PER_CONNECTION=4
-tensorfold serve Vontra/Qwen3.8-27B-MLX-4bit --drafter z-lab/Qwen3.8-27B-DFlash2 --tp 2 --rank 1 --master 192.168.100.1 --master-port 29551 --no-update-check   # spark2
-tensorfold serve Vontra/Qwen3.8-27B-MLX-4bit --drafter z-lab/Qwen3.8-27B-DFlash2 --tp 2 --rank 0 --master 192.168.100.1 --master-port 29551 --no-update-check   # spark1
+tensorfold serve Vontra/Qwen3.8-27B-MLX-4bit --drafter z-lab/Qwen3.8-27B-DFlash2 --tp 2 --rank 1 --master 192.168.100.1 --master-port 29551 --no-update-check   # node 2
+tensorfold serve Vontra/Qwen3.8-27B-MLX-4bit --drafter z-lab/Qwen3.8-27B-DFlash2 --tp 2 --rank 0 --master 192.168.100.1 --master-port 29551 --no-update-check   # node 1
 # Socket fallback for the A/B: NCCL_NET=Socket NCCL_IB_DISABLE=1
 ```
 
