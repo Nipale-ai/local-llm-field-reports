@@ -2,7 +2,7 @@
 
 ### Methodology & AI Assistance
 
-Benchmarks, test harnesses, and draft reports are executed by AI coding agents (Claude Code, Devin) on local hardware under my direction. All headline metrics are verified against the raw logs in `data/` before publication.
+Benchmarks, test harnesses, and draft reports are executed by AI coding agents (Claude Code, Devin) on local hardware under my direction. All headline metrics are verified against the raw logs in the `data/` folder of each report before publication.
 
 
 Independent, reproducible measurements of public local-LLM recipes, run on my
