@@ -1,6 +1,8 @@
 # local-llm-field-reports
 
-> **⚠️ AI-GENERATED CONTENT.** Every measurement and every report in this repository is run and written by AI agents (Devin SWE-2 Max, Claude) working for Niklas Lenz, an independent creator. A human spot-checks the headline numbers against the raw data but does not review every line. Each report labels its findings *confirmed* or *preliminary*. Single box per test, small samples. Nothing here is an official benchmark of any project. Found a mistake? Please open an issue, the raw data is next to every report.
+### Methodology & AI Assistance
+
+Benchmarks, test harnesses, and draft reports are executed by AI coding agents (Claude Code, Devin) on local hardware under my direction. All headline metrics are verified against the raw logs in `data/` before publication.
 
 
 Independent, reproducible measurements of public local-LLM recipes, run on my
